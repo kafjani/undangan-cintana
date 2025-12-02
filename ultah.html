@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Spesial Untuk Cintana</title>
+  <style>
+    body{margin:0;font-family:'Poppins',sans-serif;background:#faf6f8;color:#333}
+
+    /* ========== COVER PAGE ========== */
+    .cover{height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;background:url('bg.jpeg') center/cover no-repeat;position:relative}
+    .cover::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.45)}
+    .cover-content{position:relative;z-index:3;text-align:center;color:white;padding:20px}
+    .cover h1{font-size:3rem;margin:0;font-weight:600}
+    .cover p{font-size:1.2rem;margin-top:12px;opacity:0.9}
+    .open-btn{margin-top:20px;padding:14px 36px;border-radius:40px;border:none;background:#ff69a8;color:white;font-weight:700;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.25);transition:.3s}
+    .open-btn:hover{transform:scale(1.08);background:#ff7fb8}
+
+    /* ========== MAIN CARD ========== */
+    .container{max-width:900px;margin:50px auto;background:white;padding:40px;border-radius:24px;box-shadow:0 15px 40px rgba(0,0,0,.15);border:3px solid #ffd1e6;display:none}
+    h2{font-family:'Playfair Display',serif;color:#d63682;font-size:2rem;margin-bottom:10px}
+    p{font-size:1.1rem;line-height:1.9rem}
+
+    /* FORM */
+    label{font-weight:600;margin-top:14px;display:block}
+    input,select{width:100%;padding:14px;border-radius:12px;border:2px solid #f2c7d9;margin-top:8px;margin-bottom:18px;font-size:1rem}
+    .submit-btn{width:100%;padding:16px;border-radius:14px;border:none;background:#d63384;color:white;font-size:1.1rem;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 6px 15px rgba(214,51,132,0.3)}
+    .submit-btn:hover{transform:scale(1.03);background:#e54d9a}
+
+    /* AUDIO CONTROL */
+    .audio-controls{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:20px}
+    .small-btn{padding:10px 18px;border-radius:10px;border:none;background:#fff;color:#d63384;border:2px solid #d63384;font-weight:600;cursor:pointer;transition:.3s}
+    .small-btn:hover{background:#d63384;color:white}
+
+    @media(max-width:600px){
+      .cover h1{font-size:2rem}
+      .container{margin:20px;padding:20px}
+      h2{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== OPENING COVER PAGE ========== -->
+  <div class="cover" id="cover">
+    <div class="cover-content">
+      <h1>Untuk Cintana Kanagari ❤️</h1>
+      <p>Ada sesuatu yang spesial aku buat khusus untukmu.</p>
+      <button class="open-btn" id="openBtn">Buka Undangan</button>
+    </div>
+  </div>
+
+  <!-- AUDIO (lakikan dengan file mp3 lokal) -->
+  <audio id="bgm" autoplay muted loop>
+    <source src="penjaga_hati.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <div class="container" id="content">
+
+    <h2>Selamat Ulang Tahun, Cintana ❤️</h2>
+    <p>
+      Cintana… hari ini adalah hari yang istimewa, hari dimana seseorang yang begitu berarti buatku dilahirkan ke dunia ini. Setiap detik yang aku lewati mengenalmu selalu terasa indah dan penuh warna. Kamu itu bukan hanya sosok yang aku sukai, kamu adalah seseorang yang entah kenapa selalu berhasil membuat hariku lebih ringan, lebih hangat, dan lebih hidup.
+      <br><br>
+      Aku, Khoerudin Afjani, benar-benar tulus berharap kamu selalu mendapatkan hal-hal terbaik dalam hidup: kesehatan, kebahagiaan, ketenangan, dan cinta yang tidak pernah habis. Dan… kalau kamu mengizinkan, aku ingin menjadi bagian kecil dari tiap langkahmu menuju hari-hari bahagia itu.
+      <br><br>
+      Di momen spesial ini, aku ingin mengajakmu pergi — bukan sekadar jalan-jalan, tapi menikmati waktu berdua, berbicara dari hati ke hati, dan menciptakan kenangan yang mungkin bisa kamu simpan sampai kapan pun.
+      <br><br>
+      Jadi… maukah kamu kencan denganku? 💗
+    </p>
+
+    <h2>Isi Jawaban Kamu</h2>
+
+    <form id="kencanForm">
+      <label>Nama Kamu</label>
+      <input id="nama" type="text" placeholder="Cintana Kanagari" required />
+
+      <label>Pilih Tanggal</label>
+      <input id="tanggal" type="date" required />
+
+      <label>Pilih Jam</label>
+      <input id="jam" type="time" required />
+
+      <label>Kita Pergi Kemana?</label>
+      <select id="tempat" required>
+        <option>Braga Night Walk</option>
+        <option>Lembang Floating Market</option>
+        <option>Kawah Putih Ciwidey</option>
+        <option>Orchid Forest Cikole</option>
+        <option>Dago Dream Park</option>
+        <option>The Great Asia Africa</option>
+        <option>Taman Hutan Raya (Tahura)</option>
+      </select>
+
+      <button class="submit-btn" type="submit">Kirim Jawaban ke WhatsApp 💌</button>
+    </form>
+
+    <div class="audio-controls">
+      <button id="playToggle" class="small-btn">Play</button>
+      <button id="muteToggle" class="small-btn">Unmute</button>
+    </div>
+
+  </div>
+
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const cover = document.getElementById('cover');
+    const content = document.getElementById('content');
+    const bgm = document.getElementById('bgm');
+    const playToggle = document.getElementById('playToggle');
+    const muteToggle = document.getElementById('muteToggle');
+
+    // OPEN UNDANGAN
+    openBtn.addEventListener('click', function(){
+      cover.style.display = 'none';
+      content.style.display = 'block';
+
+      bgm.muted = false;
+      bgm.play().catch(()=>{
+        bgm.controls = true;
+      });
+    });
+
+    // PLAY / PAUSE
+    playToggle.addEventListener('click', () => {
+      if(bgm.paused){bgm.play(); playToggle.textContent='Pause';}
+      else{bgm.pause(); playToggle.textContent='Play';}
+    });
+
+    // MUTE / UNMUTE
+    muteToggle.addEventListener('click', () => {
+      bgm.muted = !bgm.muted;
+      muteToggle.textContent = bgm.muted ? 'Unmute' : 'Mute';
+    });
+
+    // FORM → WHATSAPP
+    document.getElementById('kencanForm').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const nama = encodeURIComponent(document.getElementById('nama').value);
+      const tanggal = encodeURIComponent(document.getElementById('tanggal').value);
+      const jam = encodeURIComponent(document.getElementById('jam').value);
+      const tempat = encodeURIComponent(document.getElementById('tempat').value);
+
+      const pesan = `Hai Ganteng ❤️ %0A%0AIni jawabanku:%0A- Nama: ${nama}%0A- Tanggal: ${tanggal}%0A- Jam: ${jam}%0A- Tempat: ${tempat}%0A%0AAku mau ya ❤️`;
+
+      const nomor = '6285756749553'; // ganti nomor WA kamu
+
+      window.open(`https://wa.me/${nomor}?text=${pesan}`, '_blank');
+    });
+  </script>
+
+</body>
+</html>
